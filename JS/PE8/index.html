@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PE8</title>
+    <style>
+        .double{
+            height: 100px;
+            width: 100px;
+        }
+        .half{
+            height: 50px;
+            width: 50px;
+        }
+    </style>
+</head>
+<body>
+    <big id="result1"></big>
+    <br>
+    <button type="button" class="half" id="btn_u" onclick="start()">Click Me</button>
+    <script>
+        let result1=document.getElementById("result1");
+        let multiply=(n1,n2)=>n1*n2;
+        function update(n1,n2,multiply){
+            result1.innerText="prouct of "+n1 +" * "+n2+" = "+multiply(n1,n2);
+        }
+        function runTwice(fun){
+            fun();fun();
+        }
+
+        let demo=()=>{console.log(":-)");}
+
+        function clickEffect(){
+            document.getElementById("btn_u").classList.remove("half");
+            document.getElementById("btn_u").classList.add("double");
+        }
+
+        function removeEffect(){
+             document.getElementById("btn_u").classList.remove("double");
+            document.getElementById("btn_u").classList.add("half");
+        }
+
+        function start(){
+            setTimeout(clickEffect,2000);
+            setTimeout(removeEffect,3000);
+        }
+
+        function sum(arr){
+            let sum=0;
+            arr.forEach(element => {
+                sum+=element;
+            });
+            console.log(sum);
+        }
+        let arr=[1,2,3,4,5,6,7,8,9];
+
+
+        function squares(arr){
+            let sq=[];
+            for (let i = 0; i< arr.length; i++) {
+                sq.push(arr[i]*arr[i]);
+            }
+            console.log(sq);
+        }
+    </script>
+</body>
+</html>

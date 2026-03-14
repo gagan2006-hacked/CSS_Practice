@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Myntra bag</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <script>       
+    var value = 0;
+
+    function update(){
+        document.querySelector("#content").innerHTML =
+        `Your Bag has ${value} items`;
+    }
+
+    function add(){
+        value++;
+        update();
+    }
+
+    function wishlist(){
+        value--;
+        update();
+    }
+
+    function sale(){
+        value += 2;
+        update();
+    }
+</script>
+    <button id="add-to-bag" onclick="add();update();">Add to Bag</button>
+    <button id="wish-list" onclick="wishlist();update();"> ❤ wishlist</button>
+    <button id="add-to-bag2" onclick="sale();update();"> Add 1 + 1 sale item</button>
+    <h1 id="content">Your Bag has items</h1>
+    
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PE5</title>
+</head>
+<body>
+    <label for="Number">Enter Number To check number is Odd or Even Or To Find Larger One Among Them</label><br>
+    <input type="text" id="Number1" placeholder="Enter the Number"><br>
+    <input type="text" id="Number2" placeholder="Enter the Number"><br>
+    <button id="sub1" onclick="isOdd()">Find isOdd</button>
+    <button id="sub2" onclick="Larger()">Find Larger</button>
+    <br>
+    <big id="result"></big>
+    <br>
+    <big id="result1"></big>
+    <br><br>
+    <input type="text" id="cal" placeholder="Enter Celsius"><br>
+    <button id="sub3" onclick="toFahrenheit()">To Fahrenheit</button>
+    <br>
+    <big id="result3"></big>
+
+</body>
+<script>
+    function toFahrenheit(){
+        let st1=document.getElementById("cal").value;
+        if(!st1){
+            document.getElementById("result3").innerText="Enter a Valid Number";
+            return;
+        }
+        let n=Number(st1);
+        n=(9/5) * n+ 32
+        document.getElementById("result3").innerText=`${n}F == ${Number(st1)}C`;
+    }
+    function Larger(){
+        let st1=document.getElementById("Number1").value;
+        let st2=document.getElementById("Number2").value;
+        if(!(st1&&st2)){
+            document.getElementById("result1").innerText="Enter Valid Numbers";
+            return;
+        }
+        let n1=Number(st1);
+        let n2=Number(st2);
+
+        if(n1>n2){
+            document.getElementById("result1").innerText=`${n1} is Larger Than ${n2}`;
+        }
+        else if(n1==n2){
+            document.getElementById("result1").innerText=`${n1} and ${n2} are Equal`;
+        }else{
+            document.getElementById("result1").innerText=`${n2} is Larger Than ${n1}`;
+        }
+    }
+
+    function isOdd(){
+        let st=document.getElementById("Number1").value;
+        if(!st){
+            document.getElementById("result").innerText="Enter a Valid Number";
+            return;
+        }
+        let n=Number(st);
+
+        if(isOddHelper(n)){
+            document.getElementById("result").innerText=n+" is Odd";
+        }else if(typeof n!="number" ||isNaN(n)){
+            document.getElementById("result").innerText="Enter a Valid Number";
+        }
+        else
+        {
+            document.getElementById("result").innerText=n+" is Even";
+        }
+    }
+
+    function isOddHelper(n){
+        if(typeof n =="number"){
+            return n%2==1;
+        }
+        return false;
+    }
+</script>
+</html>

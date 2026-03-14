@@ -1,0 +1,28 @@
+#Rules{
+    width: 350px;
+    background-color:lightseagreen;
+}
+
+#rules{
+    width: 350px;
+    background-color:rgb(204, 255, 122);
+}
+
+#Game_Container{
+    /* width: ; */
+    margin: 30px;
+}
+
+.btns{
+    width: 80px;
+    padding: 5px;
+    border: none;
+    border-radius: 20px;
+    background-color: forestgreen;
+}
+
+#result_container{
+    width: 300px;
+    margin: 30px;
+    background-color: greenyellow;
+}

@@ -1,0 +1,25 @@
+#box{
+    background-color: blueviolet;
+    height: 200px;
+    width: 200px;
+    margin: 5px;
+    padding: 5px;
+    border: 2px dotted red;
+}
+
+#button{
+    height: 100px;
+    width: 100px;
+    padding: 10px 15px;
+    margin: 100px;
+    border: 2px dotted red;
+    border-radius: 100px;
+}
+#box2{
+    background-color: crimson;
+    height: 200px;
+    width: 200px;
+    margin: 5px;
+    padding: 5px;
+    border: 2px dotted rgb(17, 229, 56);
+}

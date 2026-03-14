@@ -1,0 +1,36 @@
+#process{
+    height: 20px;
+    background-color: red;
+    width: 0px;
+    text-align: center;
+    /* border: 3px solid black; */
+    border-radius: 10px;
+    position: relative;
+    top: 0px;
+
+    animation: processBar 3s ease-in-out 1s infinite alternate;
+}
+
+@keyframes processBar {
+    from { width: 0px; }
+    to {
+        width: 100%;
+        transition-property: all;
+        transition-duration: 1s;
+        transition-timing-function: ease-in-out;
+        transform: scale(1.5);
+    }
+}
+
+*{
+    margin: 0;
+    padding: 0;
+}
+
+#container{
+    height: 20px;
+    border: 3px solid black;
+    position: relative;
+    top: 30px;
+    background-color: antiquewhite;
+}

@@ -1,0 +1,20 @@
+#add-to-bag{
+    background-color: lightgreen;
+    border-radius: 10px;
+    border: none;
+    padding: 3px 10px;
+}
+
+#wish-list{
+    border-radius: 10px;
+    border: 2px solid black;
+    padding: 1px 20px;
+    text-transform: uppercase;
+}
+
+#add-to-bag2{
+    background-color: lightgreen;
+    border-radius: 10px;
+    border: none;
+    padding: 3px 10px;
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PE6</title>
+    <style>
+        #btn_cl{
+            height: 30px;
+            width: 100px;
+            border: 3px solid black;
+            border-radius: 30px;
+        }
+
+        .odd{
+            background-color: greenyellow;
+        }
+
+        .even{
+            background-color: royalblue;
+        }
+    </style>
+</head>
+<body>
+    <div id="greeting">
+        <big id="greeting_big"></big>
+    </div>
+    <br>
+    <button id="btn_cl" onclick="clicked()">0</button>
+    <script>
+        let btnNum=localStorage.getItem("btnNum") || 0;
+
+        let hrs=new Date().getHours();
+        let name="Gagan";
+        greeting(hrs);
+        function greeting(hrs){
+            // console.log("inside Fun")
+            let bEle=document.getElementById("greeting_big");
+            if(hrs>=5&&hrs<=11){
+                bEle.innerText="Good Moring, "+name;  
+                // console.log("Executed")
+            }
+            else if(hrs>=12&&hrs<=16){
+                bEle.innerText="Good AfterNoon, "+name;
+            }else if(hrs>=17&&hrs<=20){
+                 bEle.innerText="Good Evening, "+name;
+            }else{
+                 bEle.innerText="Good Night, "+name;
+            }
+        }
+
+        function clicked(){
+            btnNum++;
+            localStorage.setItem("btnNum",btnNum);
+            update();
+        }
+        function update(){
+            document.getElementById("btn_cl").innerText=""+btnNum;
+            if(btnNum%2==0){
+                document.getElementById("btn_cl").classList.remove("odd");
+                document.getElementById("btn_cl").classList.add("even");
+            }
+            else{
+                document.getElementById("btn_cl").classList.remove("even");
+                document.getElementById("btn_cl").classList.add("odd");
+            }
+        }
+        update();
+        // greeting(hrs);
+    </script>
+</body>
+</html>

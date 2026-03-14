@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cricket Game</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <h1>Bat Ball Stump Game</h1>
+    <div id="rules">
+        <p id="Rules">Rules:</p>
+        <ol>
+            <li>User has to select bat , ball or Stump using button</li>
+            <li>Computer will choose one for them by randomly</li>
+            <li>
+                Win Criteria :
+                <ul>
+                    <li>Bat beats Ball</li> 
+                    <li>Ball beats Stump</li>
+                    <li>Stump beats Bat</li>
+                    <li>In case of same Items are choosed It's a tie</li>                
+                </ul>
+            </li>
+        </ol>
+    </div>
+    <div id="Game_Container">
+        <button id="bt_btn" class="btns" onclick="start(`Bat`)">Bat</button>
+        <button id="bl_btn" class="btns" onclick="start(`Ball`)">Ball</button>
+        <button id="st_btn" class="btns" onclick="start(`Stump`)">Stump</button>
+        <br><br>
+    </div>
+    <div id="images"></div>
+    <div id="result_container"></div>
+    <script>
+        let date=new Date();
+        let hrs=date.getHours();
+        if(hrs>=5&&hrs<=11){
+          alert("Good Moring")  
+        }
+        else if(hrs>=12&&hrs<=16){
+            alert("Good AfterNoon")
+        }else if(hrs>=17&&hrs<=20){
+            alert("Good Evening")
+        }else{
+            alert("Good Night")
+        }
+        let Computer="";
+        let userChoice="";
+
+        let batImg="https://img.icons8.com/?size=100&id=13zzOsnFzFWn&format=png&color=000000";
+        let stumpIng="https://img.icons8.com/?size=100&id=jlyJ9iBhCCtS&format=png&color=000000";
+        let ballImg="https://img.icons8.com/?size=100&id=tpMG8zcipyIn&format=png&color=000000";
+
+        function start(ch){
+            userChoice=ch;
+            let random=Math.round(Math.random()*3)%3;
+            if(random==0){
+                Computer="Bat";
+            }
+            else if(random==1){
+                Computer="Ball";
+
+            }
+            else if(random==2){
+                Computer="Stump";
+            }
+            checkWin();
+        }
+
+        function checkWin(){
+            let result="";
+            if((userChoice=="Bat"&&Computer=="Ball")||userChoice=="Ball"&&Computer=="Bat"){
+                // if user is bat user win
+                if(userChoice=="Bat"){
+                    result="User Win";
+                }else{
+                    result="Computer Win";
+                }
+            }
+            else if((userChoice=="Ball"&&Computer=="Stump")||(userChoice=="Stump"&&Computer=="Ball")){
+                // if user is ball user win
+                if(userChoice=="Ball"){
+                    result="User Win";
+                }else{
+                    result="Computer Win";
+                }
+            }
+            else if((userChoice=="Bat"&&Computer=="Stump")||(userChoice=="Stump"&&Computer=="Bat")){
+                // if user is stump user win
+                if(userChoice=="Stump"){
+                    result="User Win";
+                }
+                else{
+                    result="Computer Win";
+                }
+            }
+            else{
+                result="It's A Tie";
+            }
+            updateResult(result);
+        }
+
+        function updateResult(result){
+            if(userChoice=="Bat"){
+                document.getElementById("images").innerHTML=`<img src="${batImg}" alt="bat Icon">`;
+            }else if(userChoice=="Ball"){
+                document.getElementById("images").innerHTML=`<img src="${ballImg}" alt="ball Icon">`;
+            }else{
+                document.getElementById("images").innerHTML=`<img src="${stumpIng}" alt="stump Icon">`;
+            }
+            document.getElementById("images").innerHTML+=`<big>User Choice</big>`;
+
+            if(Computer=="Bat"){
+                document.getElementById("images").innerHTML+=`<img src="${batImg}" alt="bat Icon">`;
+            }else if(Computer=="Ball"){
+                document.getElementById("images").innerHTML+=`<img src="${ballImg}" alt="ball Icon">`;
+            }else{
+                document.getElementById("images").innerHTML+=`<img src="${stumpIng}" alt="stump Icon">`;
+            }
+            document.getElementById("images").innerHTML+=`<big>Computer Choice</big>`;
+            document.getElementById("result_container").innerHTML=`<big>${result}</big>`;
+        }
+    </script>
+</body>
+</html>

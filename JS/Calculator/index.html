@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <header>
+        <h1>Basic Calculator</h1>
+    </header>
+    <main>
+        <div id="Main_Frame">
+                <input id="exp" type="text" placeholder="enter the experssion">
+                <div id="r1">
+                    <button id="c_Char" class="btns" onclick="clearExp()">C</button>
+                    <button id="n1" class="btns" onclick="add(`1`)">1</button>
+                    <button id="n2" class="btns" onclick="add(`2`)">2</button>
+                </div>
+                <div id="r2">
+                    <button id="op_+" class="btns" onclick="add(`+`)">+</button>
+                    <button id="n3" class="btns" onclick="add(`3`)">3</button>
+                    <button id="n4" class="btns" onclick="add(`4`)">4</button>
+                </div>
+                <div id="r3">
+                    <button id="op_-" class="btns" onclick="add(`-`)">-</button>
+                    <button id="n5"class="btns" onclick="add(`5`)">5</button>
+                    <button id="n6" class="btns" onclick="add(`6`)">6</button>
+                </div>
+                <div id="r4">
+                    <button id="op_*" class="btns" onclick="add(`*`)">*</button>
+                    <button id="n7" class="btns" onclick="add(`7`)">7</button>
+                    <button id="n8" class="btns" onclick="add(`8`)">8</button>
+                </div>
+                <div id="r5">
+                    <button id="op_/" class="btns" onclick="add(`/`)">/</button>
+                    <button id="op_=" class="btns" onclick="calculate()" >=</button>
+                    <button id="n9" class="btns" onclick="add(`9`)">9</button>
+                </div>
+                <div id="r6">
+                    <button id="op_(" class="lst_btns" onclick="add(`(`)">(</button>
+                    <button id="op_)" class="lst_btns" onclick="add(`)`)">)</button>
+                    <button id="n0" class="lst_btns" onclick="add(`0`)">0</button>
+                    <button id="nD" class="lst_btns" onclick="add(`.`)">.</button>
+                </div>
+        </div>
+    </main>
+    <script>
+        let val="";
+
+        function add(ch){
+            val = val + ch;
+            update();
+        }
+
+        function update(){
+            document.getElementById("exp").value = val;
+        }
+
+        function calculate(){
+            let ans = eval(val);
+            val = ans;
+            update();
+        }
+
+        function clearExp(){
+            val="";
+            update();
+        }
+</script>
+</body>
+</html>
